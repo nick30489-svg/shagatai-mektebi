@@ -126,3 +126,13 @@ select,input,textarea{min-height:46px;width:100%;border:1px solid var(--line);bo
 .mbox .ln{fill:none;stroke:#f0cf86;stroke-width:1.4;opacity:.45;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}.mbox .ln.on{opacity:1;stroke-width:3;stroke-dasharray:none}.mbox .wy{fill:none;stroke:#f3e6c4;stroke-width:2;opacity:.6;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}.mbox .wy.go{opacity:1;stroke:#ffb14d;stroke-width:3.5;stroke-dasharray:none}.mbox .wy.ds.go{stroke-dasharray:9 7}.mbox .cart{pointer-events:none}
 .mapw[data-m=works] .lr,.mapw[data-m=route] .lw{display:none}
 @media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mbox{height:min(108vw,460px)}.mside{border-left:0;border-top:3px solid var(--gold);padding:18px;min-height:250px;justify-content:flex-start}.mbox .lb{font-size:13px}.mbox .mk.on .lb{font-size:15px}.mlist{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.mlist button{flex:none}}
+/* Абай: түнгі көк */
+.band.tun,.cover.bk.tun{background:#1f2f45}.band.tun .btn:not(.gold),.bk.tun .rows .btn:not(.gold),.bk.tun .rows button{border-color:#aebfd6}.book.kh.tun .cov{background:#1f2f45!important}.band+.band.tun{border-top:4px solid var(--gold)}
+/* Басу қимылы мен дыбыс */
+#snd{background:none;color:#fff;border-color:#5a6bb0;width:44px;padding:0}#snd .w0,#snd.off .w1{display:none}#snd.off .w0{display:inline}#snd.off{color:#aeb9dc}
+a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bezier(.3,1.6,.5,1)}a.btn:active,button:not(:disabled):active,.strip a:active{transform:scale(.94)}.book:active,.toc a:active,.band a:active img{transform:scale(.975)}#app .band{cursor:pointer}#app .band h2,#app .band p{cursor:auto}
+.fx{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden}.fx i{position:absolute;display:block}.fx .st{width:46px;height:46px;margin:-23px 0 0 -23px;animation:fxs .52s ease-out both}.fx .st.big{width:92px;height:92px;margin:-46px 0 0 -46px;animation-duration:.7s}.fx .st svg{display:block;width:100%;height:100%;fill:none;stroke:#e0a93a;stroke-width:1.7}
+.fx .sp{width:7px;height:7px;margin:-3.500px;background:#e0a93a;animation:fxp .6s cubic-bezier(.1,.7,.3,1) both}.fx .fr{border:3px solid #e0a93a;animation:fxf .6s ease-out both}
+@keyframes fxs{0%{transform:scale(.2) rotate(-30deg);opacity:1}100%{transform:scale(1.25) rotate(35deg);opacity:0}}@keyframes fxp{0%{transform:rotate(45deg) scale(1.2);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(225deg) scale(.3);opacity:0}}@keyframes fxf{0%{transform:scale(.97);opacity:1}100%{transform:scale(1.025);opacity:0}}
+@media(max-width:400px){.top .w{gap:8px}.lang button{padding:4px 9px}}
+.mbox .du{transform:translate(9px,-4px)}
