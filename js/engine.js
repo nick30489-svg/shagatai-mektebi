@@ -223,6 +223,8 @@ window.Chagatai = (() => {
   const SUF2 = [["نك", "poss"], ["م", "poss"], ["ندا", "loc"], ["داغى", "loc"], ["نداغى", "loc"], ["داغي", "loc"], ["دان", "abl"], ["تين", "abl"], ["ندين", "abl"], ["ندان", "abl"], ["ن", "acc"], ["سون", "imp"], ["نكيز", "imp"], ["نكز", "imp"], ["ونكوز", "imp"], ["كيل", "imp"], ["غيل", "imp"], ["ندى", "past"], ["ميش", "past"], ["قاى", "gay"], ["ا", "ib"], ["غاندا", "gan"], ["كانلارى", "gan"], ["غانين", "gan"], ["سيز", "lyq"], ["ديك", "lyq"]];
   // PRI: «Жамиғ ат-тауарих» мәтіндерінде осы кітаптың өз жазылуы бірінші қаралады
   let PRI = 0; const setPri = v => { PRI = v | 0; };
+  // Ескі татар жазуының жалғаулары: тек Ибн Баттута аудармасы (PRI 3) үшін
+  const SUF3 = [["ورغه", "inf"], ["ارغه", "inf"], ["رغه", "inf"], ["رگه", "inf"], ["ارگه", "inf"], ["ورگه", "inf"], ["ور", "aor"], ["ر", "aor"], ["ماز", "naor"], ["مازگه", "naor"], ["مى", "npast"], ["مه", "npast"], ["غاچ", "ib"], ["قاچ", "ib"], ["كاچ", "ib"], ["ه", "pres"], ["ا", "pres"], ["ى", "pres"], ["ىدر", "pres"], ["و", "inf"], ["دق", "past"], ["دك", "past"], ["دم", "past"], ["غى", "loc"], ["كى", "loc"], ["مز", "poss"], ["ڭز", "poss"], ["م", "poss"], ["نم", "poss"], ["چى", "lyq"], ["سز", "lyq"], ["چه", "lyq"], ["غنه", "lyq"], ["قان", "gan"], ["اسى", "gu"]];
   let ALT = null; const setAlias = a => { ALT = a; IX = null; };
   let IX = null;
   function index() {
@@ -247,9 +249,9 @@ window.Chagatai = (() => {
     const alts = s => [s, /غ$/.test(s) ? s.slice(0, -1) + "ق" : null, /ا$/.test(s) ? s.slice(0, -1) + "ه" : null, /ه$/.test(s) ? s.slice(0, -1) + "ا" : null].filter(Boolean);
     const walk = (s, suf, d) => {
       for (const a of alts(s)) { const nouny = suf.length && suf.every(x => NOUNY.has(x[1])), verby = suf.length && !nouny; for (const e of (M2 === 2 ? own(a) : M2 ? [...(X.al.get(a) || []).filter(v => PRI || !/^[-(]/.test(v.w.tr)), ...(X.m.get(a) || [])] : X.m.get(a) || [])) { const vb = e.k === "v" || e.vb; if (verby && !vb || nouny && vb) continue; const sc = a.length * 3 + (e.k === "d" ? -2 : 2) - suf.length - (vb && !suf.length ? 4 : 0) + (e.o ? OLD ? 5 : -60 : 0); if (!best || sc > best.sc) best = { sc, e, suf }; } }
-      if (d < 4) for (const [x, k] of M2 ? SUFX : SUF) { const y = nz(x); if (M2 && y.length < 2 && y !== "ى" && (!PRI || s.length < 4)) continue; if (s.length - y.length >= 2 && s.endsWith(y)) walk(s.slice(0, -y.length), [[x, k], ...suf], d + 1); }
+      if (d < 4) for (const [x, k] of M2 ? PRI === 3 ? SUFX3 : SUFX : SUF) { const y = nz(x); if (M2 && y.length < 2 && y !== "ى" && (!PRI || s.length < 4)) continue; if (s.length - y.length >= 2 && s.endsWith(y)) walk(s.slice(0, -y.length), [[x, k], ...suf], d + 1); }
     };
-    if (PRI === 2) { M2 = 2; walk(w, [], 0); M2 = 0; }
+    if (PRI >= 2) { M2 = 2; walk(w, [], 0); M2 = 0; }
     if (!best) walk(w, [], 0);
     if (best && best.e.o && !OLD) best = null;
     if (!best) { const x = X.al.get(w); if (x && (PRI || !/^[-(]/.test(x[0].w.tr))) best = { e: x[0], suf: [] }; else { M2 = 1; walk(w, [], 0); } }
@@ -274,7 +276,7 @@ window.Chagatai = (() => {
     if (o.forms && o.forms.length === 6) f.s = f.p = o.forms;
     const n = { id: "u_" + tr, ar: o.ar, tr, kz: o.kz, ru: o.ru, c: o.c, h: "әеиөү".includes(last) ? "f" : "b", f, user: 1 }; if ("оөұүу".includes(last) && !/[аәеиоөұүыу]$/.test(tr)) n.r = 1; if (o.c === "l") n.pl = o.pl || "в"; return n;
   }
-  const SUFX = [...SUF, ...SUF2].sort((a, b) => b[0].length - a[0].length);
+  const SUFX = [...SUF, ...SUF2].sort((a, b) => b[0].length - a[0].length); const SUFX3 = [...SUF, ...SUF2, ...SUF3].sort((a, b) => b[0].length - a[0].length);
   function setLexicon(d, extra = []) { LEX.nouns = d.nouns.concat(extra.filter(x => !d.nouns.some(n => nz(n.ar) === nz(x.ar) && n.kz === x.kz))); LEX.adjs = d.adjs; LEX.verbs = d.verbs; LEX.pron = d.pron; reindex(); }
   return { PERS, TENSES, CASES, OWN, conj, decl, kzVerb, kzNoun, form, read, join, norm, nz, hasAr, LESSON, TPL, LEX, sentence, analyse, index, reindex, setOld, setPri, setAlias, makeNoun, ruDecl, ruGender, setLexicon, SUF, back, ruV, ruNP, ruPlace };
 })();
