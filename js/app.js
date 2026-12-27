@@ -380,7 +380,7 @@
     document.querySelectorAll("[data-t]").forEach(e => { const [a, b] = e.dataset.t.split("|"); e.textContent = T(a, b); }); document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.lang));
     C.setOld(/^(text-dl-|lesson-lugat)/.test(cur())); C.setPri(/^(text-mj-|lesson-saryarqa)/.test(cur()) ? 5 : /^(text-ab-|lesson-abai)/.test(cur()) ? 4 : /^(text-ib-|lesson-battuta)/.test(cur()) ? 3 : /^(text-hk-|lesson-hikmet)/.test(cur()) ? 2 : /^(text-jt-|lesson-jami)/.test(cur()) ? 1 : 0); const body = V[k](m ? m[2] : ""); app.innerHTML = exitBar(k) + body; $(".strip [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" }); flags(); hydrate(); document.querySelectorAll(".mapw").forEach(m => SM.init(m, T)); if (stay === true) scrollTo(0, y); else scrollTo(0, 0);
   }
-  relex(); addEventListener("hashchange", () => render()); render();
+  relex(); addEventListener("hashchange", e => { if (!/#practice$/.test(e.newURL)) Q = null; render(); }); render();
 
   /* ---------- claude.ai бетінде ашылса: ортақ кітапхана мен файл сақтау ---------- */
   if (window.claude?.use) {
