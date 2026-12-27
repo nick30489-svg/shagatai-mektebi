@@ -1,34 +1,31 @@
-/* Басқанда: домбыра үні, парақ сыбдыры және алтын жиек. Аудиофайл жоқ, дыбыс браузерде жасалады.
-   Нажатия: щипок домбры, шелест страницы и золотая рамка. Аудиофайлов нет, звук синтезируется в браузере. */
+/* Басқанда: жұмсақ үн, парақ сыбдыры және алтын жиек. Аудиофайл жоқ, дыбыс браузерде жасалады.
+   Нажатия: мягкий тон, шелест страницы и золотая рамка. Аудиофайлов нет, звук синтезируется в браузере. */
 (() => {
   const KEY = "shagatai-sound", $ = document.getElementById("snd"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (e) { /* жад жабық */ }
-  let ctx = null, out = null, step = 0, last = 0; const buf = new Map();
-  // Күй ырғағымен жүретін ноталар (D төменгі ішек, G жоғарғы ішек)
-  const TUNE = [0, 5, 7, 5, 10, 7, 5, 3, 0, 5, 3, 0, 7, 10, 12, 10], HZ = n => 196 * 2 ** (n / 12);
+  let ctx = null, out = null, step = 0, last = 0, noise = null;
+  // Жұмсақ үн: таза тербеліс, баяу кіру, төмен сүзгі. Кенет соққы жоқ.
+  const TUNE = [0, 4, 7, 9, 7, 4, 2, 4], HZ = n => 293.66 * 2 ** (n / 12);
   const audio = () => {
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-    if (!ctx) { ctx = new A(); out = ctx.createGain(); out.gain.value = .32; const c = ctx.createDynamicsCompressor(); out.connect(c); c.connect(ctx.destination); }
+    if (!ctx) { ctx = new A(); const f = ctx.createBiquadFilter(); out = ctx.createGain(); out.gain.value = .8; f.type = "lowpass"; f.frequency.value = 1300; f.Q.value = .3; out.connect(f); f.connect(ctx.destination); }
     if (ctx.state !== "running") ctx.resume(); return ctx;
   };
-  const make = (k, sec, fn) => { if (!buf.has(k)) { const r = ctx.sampleRate, b = ctx.createBuffer(1, Math.round(r * sec), r); fn(b.getChannelData(0), r); buf.set(k, b); } return buf.get(k); };
-  // Ішекті шерту: Карплус – Стронг әдісі
-  const string = n => make("s" + n, 1.1, (d, r) => {
-    const N = Math.round(r / HZ(n)), a = new Float32Array(N); let p = 0; for (let i = 0; i < N; i++) { p = p * .45 + (Math.random() * 2 - 1) * .55; a[i] = p; }
-    const m = a.reduce((x, y) => x + y, 0) / N; for (let i = 0; i < N; i++) a[i] -= m;
-    for (let i = 0, j = 0; i < d.length; i++) { const k = (j + 1) % N, v = a[j]; a[j] = (v + a[k]) * .4975; d[i] = v * Math.min(1, (d.length - i) / 2000); j = k; }
-    // ағаш шанақтың тықылы
-    for (let i = 0; i < r * .02; i++) d[i] += Math.sin(i / r * 2 * Math.PI * 150) * .5 * (1 - i / (r * .02));
-  });
-  const paper = () => make("p", .3, (d, r) => { let l = 0; for (let i = 0; i < d.length; i++) { const t = i / d.length, e = Math.sin(Math.PI * t ** .55) ** 2 * (.55 + .45 * Math.sin(t * 38)), w = Math.random() * 2 - 1; d[i] = (w - l) * .3 * e; l = l * .6 + w * .4; } });
-  const play = (b, at = 0, g = 1) => { const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = b; v.gain.value = g; s.connect(v); v.connect(out); s.start(ctx.currentTime + at); };
+  const tone = (n, vol = .1, at = 0, len = .5) => {
+    const t = ctx.currentTime + at + .005;
+    [[1, 1], [2, .12]].forEach(([k, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = HZ(n) * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .03); g.gain.setTargetAtTime(0, t + .03, len / 4.5); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .25); });
+  };
+  const breath = () => {
+    if (!noise) { noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * .4), ctx.sampleRate); const d = noise.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { l = l * .92 + (Math.random() * 2 - 1) * .08; d[i] = l * 2.2 * Math.sin(Math.PI * i / d.length) ** 2; } }
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = noise; g.gain.value = .22; s.connect(g); g.connect(out); s.start();
+  };
   const note = () => TUNE[step++ % TUNE.length];
   const SND = {
-    key: () => play(string(note() + 12), 0, .6),
-    panel: () => { const n = note(); play(string(n)); play(string(n + 5), .035, .85); play(string(n + 12), .15, .5); },
-    page: () => { play(paper(), 0, .9); play(string(0), .1, .3); },
-    good: () => [0, 5, 12].forEach((n, i) => play(string(n + 7), i * .09, .8)),
-    bad: () => { play(string(-5), 0, .8); play(string(-7), .13, .8); }
+    key: () => tone(note() + 5, .07, 0, .28),
+    panel: () => { const n = note(); tone(n, .1, 0, .6); tone(n + 7, .04, .05, .6); },
+    page: () => breath(),
+    good: () => { tone(4, .09, 0, .5); tone(9, .08, .12, .6); },
+    bad: () => tone(-5, .08, 0, .45)
   };
   const sound = k => { if (on && audio()) try { SND[k](); } catch (e) { /* дыбыссыз жалғаса береді */ } };
   const show = () => { $.setAttribute("aria-pressed", on); $.classList.toggle("off", !on); };

@@ -136,3 +136,5 @@ a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bez
 @keyframes fxs{0%{transform:scale(.2) rotate(-30deg);opacity:1}100%{transform:scale(1.25) rotate(35deg);opacity:0}}@keyframes fxp{0%{transform:rotate(45deg) scale(1.2);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(225deg) scale(.3);opacity:0}}@keyframes fxf{0%{transform:scale(.97);opacity:1}100%{transform:scale(1.025);opacity:0}}
 @media(max-width:400px){.top .w{gap:8px}.lang button{padding:4px 9px}}
 .mbox .du{transform:translate(9px,-4px)}
+/* Мәшһүр Жүсіп: дала түсі */
+.band.dala,.cover.bk.dala{background:#4a4a1b}.band.dala .btn:not(.gold),.bk.dala .rows .btn:not(.gold),.bk.dala .rows button{border-color:#d3d0a0}.book.kh.dala .cov{background:#4a4a1b!important}.band+.band.dala{border-top:4px solid var(--gold)}
