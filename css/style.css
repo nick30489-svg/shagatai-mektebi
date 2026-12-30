@@ -164,3 +164,5 @@ a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bez
 @media(max-width:640px){.hl a{grid-template-columns:36px minmax(0,1fr);gap:2px 10px}.hl .hw,.hl .hb,.hl em{grid-column:2}.hd>div{grid-template-columns:1fr}.eq.hq{font-size:26px}}
 /* Қазыбек бек */
 .band.tuq,.cover.bk.tuq{background:#2a3350}.band.tuq .btn:not(.gold),.bk.tuq .rows .btn:not(.gold),.bk.tuq .rows button{border-color:#bcc6e6}.book.kh.tuq .cov{background:#2a3350!important}.band+.band.tuq,.band.tuq+.band{border-top:4px solid var(--gold)}
+.latk{margin:0 0 20px;max-width:760px}.latk summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--lapis,#1d2f6f)}.latk p{margin:4px 0 12px}.latk dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 22px;margin:0}.latk dl div{display:flex;gap:12px;align-items:baseline}.latk dt{font-weight:700;min-width:1.8em;font-size:1.15em}.latk dd{margin:0}
+@media(max-width:480px){.lang button{padding:4px 7px!important}.top .w{gap:7px}.logo{flex:0 1 auto;min-width:0}.logo b{font-size:15px;line-height:1.15;max-width:96px;white-space:normal}}

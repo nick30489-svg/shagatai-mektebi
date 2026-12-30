@@ -233,7 +233,7 @@ window.Chagatai = (() => {
     LEX.verbs.forEach(v => add(v.ar, { k: "v", w: v }));
     LEX.adjs.forEach(a => add(a.ar, { k: "a", w: a }));
     const D = window.CHAGATAI_DICT;
-    D && D.rows.forEach(r => { const vb = /-\s*(\(|\/|$)/.test(r[1]); r[0].replace(/\([^)]*\)/g, "").split("/").forEach(a => { a = a.trim(); if (a && !/\s/.test(a)) add(a.replace(/-$/, ""), { k: "d", w: { id: "d_" + r[0], ar: a.replace(/-$/, ""), tr: r[1], kz: r[2], ru: r[4] || "" }, vb, o: r[6] }); }); });
+    D && D.rows.forEach(r => { const vb = /-\s*(\(|\/|$)/.test(r[1]); r[0].replace(/\([^)]*\)/g, "").split("/").forEach(a => { a = a.trim(); if (a && !/\s/.test(a)) add(a.replace(/-$/, ""), { k: "d", w: { id: "d_" + r[0], ar: a.replace(/-$/, ""), tr: r[1], kz: r[2], ru: r[4] || "", en: r[8] }, vb, o: r[6] }); }); });
     const al = new Map(); (ALT || []).forEach(([ar, tr, kz, ru, s]) => { const k = nz(ar.replace(/-$/, "")).replace(/گ/g, "ك"), v = { k: "d", w: { id: "al_" + ar, ar, tr, kz, ru, s: s || 1 }, vb: /-$/.test(tr) }; al.has(k) ? al.get(k).push(v) : al.set(k, [v]); });
     IX = { m, al, small: new Map(SMALL.map(s => [nz(s[0]).replace(/گ/g, "ك"), s])) }; return IX;
   }
