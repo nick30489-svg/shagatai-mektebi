@@ -202,3 +202,5 @@ html[dir=rtl] .mk0 i{margin:0 0 0 6px}
 .band.shb,.cover.bk.shb{background:#1e2c3d}.band.shb .btn:not(.gold),.bk.shb .rows .btn:not(.gold),.bk.shb .rows button{border-color:#aebfd2}.book.kh.shb .cov{background:#1e2c3d!important}.band+.band.shb,.band.shb+.band{border-top:4px solid var(--gold)}
 @media(min-width:861px){.cut.wd{display:flex;direction:rtl;align-items:center}.cut.wd .pt{margin:0;min-width:0}.cut.wd .pt+.pt{margin:0}}
 .cut.wd{padding:8px}.cut.wd img,.cut.wd>i{display:none}.cut.wd .pt{display:block;height:auto}
+/* Айқап */
+.band.aqb,.cover.bk.aqb{background:#4a1f1c}.band.aqb .btn:not(.gold),.bk.aqb .rows .btn:not(.gold),.bk.aqb .rows button{border-color:#dcb7a6}.book.kh.aqb .cov{background:#4a1f1c!important}.band+.band.aqb,.band.aqb+.band{border-top:4px solid var(--gold)}
