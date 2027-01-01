@@ -120,7 +120,7 @@
     const L = mk(D, t);
     const fix = n => { if (n.data.includes(FB)) { const p = n.parentElement; p.dataset.nt = ""; p.lang = "en"; if (!p.dir) p.dir = "auto"; p.classList.add("kkfb"); note(p); n.data = lat(n.data.split(FB).join("")); return; } const s = n.data.replace(/([\u0600-\u06ff»)]),/g, "$1،"); if (s !== n.data) n.data = s; if (CY.test(s) && !n.parentElement?.closest(SKIP)) n.data = lat(s); };
     function note(el) {
-      const app = document.getElementById("app"); if (!app?.contains(el) || app.querySelector(".kknote") || el.closest("#tip")) return;
+      const app = document.getElementById("app"); if (!app?.contains(el) || app.querySelector(".kknote") || el.closest("#tip,#wcard")) return;
       const at = el.closest(".leaf") || el.closest(".w")?.firstElementChild; if (!at) return;
       const d = document.createElement("p"); d.className = "kknote"; d.textContent = L.note; at.before(d);
     }

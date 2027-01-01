@@ -259,6 +259,32 @@ window.Chagatai = (() => {
     if (!best) return { ar: word, src: "none", suf: [] };
     const { e, suf } = best; return { ar: word, stem: e.w.ar, tr: e.w.tr, kk: e.w.kz, ru: e.w.ru, id: e.k === "d" ? null : e.w.id, w: e.w, verb: e.k === "v" || e.vb, suf, src: e.k === "d" ? "dict" : "lex" };
   }
+  /* ---------- Еркін іздеу: қолжазба емлесі ----------
+     ط–ت, ص–س–ش, ض–ظ–ذ–ز, сөз басындағы ج–ی ауысады, дауысты әріп қалып қояды. Тек кітап беттерінде, сөз негізгі жолмен табылмаса ғана. */
+  const MG = { "ط": "ت", "ص": "س", "ث": "س", "ش": "س", "ض": "ز", "ظ": "ز", "ذ": "ز", "ح": "ه", "خ": "ه", "ق": "ك", "غ": "ك", "گ": "ك", "ف": "ب", "پ": "ب", "چ": "س", "ع": "", "ء": "", "آ": "ا", "ژ": "ز", "ڤ": "و" };
+  const mg = s => { let t = [...nz(s)].map(c => c in MG ? MG[c] : c).join("").replace(/(.)\1+/g, "$1"); return t.replace(/^ج/, "ى").replace(/^ا(?=[وى].)/, ""); }, sk1 = s => s[0] + s.slice(1).replace(/[اوىه]/g, "");
+  const LS = Object.entries({ pl: "لار لر دار در تار نار", gen: "ننك نك دنك تنك نىنك دىنك تىنك نين", dat: "كه كا نه ىه نا ىا كارى", acc: "نى دى تى ن", loc: "ده دا ته تا نده ندا داكى دكى نداكى دهكى", abl: "دن دان تن تان ندن نان نن دىن تىن ندان", cmp: "راق راك لراق", lyq2: "چه غىچه قچه كىچه دىكى", poss: "لرك مزك ك م نك مز نكز س سى ى ىم وم ىنك ونك ومز ىمز ونكز ىنكز لرى لارى", lyq: "لى لىك لك لوك وك سز سىز داى دىك دكى نىكى هوى جى چى چىلىك", ins: "مىنان منان نان مىن من بىنان بىلان لان مىلان",
+    ib2: "غونچه قونچه كونچه كاچه غاچه كاج غاج كوسىدور غوسىدور مغله مكله مقله مكىن مقده مكده نجه ونجه ىنجه ىنچه دكده دقده دكلرنده دقلرنده دكلرندن دكجه دقجه دكدن دقدن دكدنصكره دقدنصكره ملرىله مالرىله", past: "ده دى ته تى دىم دم دوم تم تىم توم دىنك دنك دونك دوك دك تك توك تىك دىكز دونكز دىلار دىلر تىلار ودى ىدى", ib: "ب ىب وب اى ى ا ه ىا كالى كلى كاچ كىچ", gan: "كان كن كانىن كاننك كاندا كاندان كاچدان كاندىن", aor: "ار ر ور ىر ارمىن ارمن ارسن ارسىن ارمز رمىن رمن رسن ورمىن ورمن", naor: "ماس مس مز ماز ماسمىن ماىمن مامن", npast: "باسام باسا باسه بادىم بادى باى باكان باس باسىن بان به با ماسام ماسا ما مه مادى مادم مادىم مادىنك مادوك ماى مى مىدى مادىلار", pres: "ادى ىدى ادور ىدور ادر ىدر امن ىمن اسن ىسن ادىلار ىدىلار ىور وده ودا ماكدا", cond: "سا سه سام سم سانك سنك ساك سك سالار سانكز سنكز", gay: "كاى كىل كل كن كىن كىز اىك ىىك سون سن سىن نكز نكىز ونكز لىك", inf: "ماك مك و ماكه ماككا ماكا كه ومىز وكه وى وم ونك كوچى وچى", lar2: "لان لن دىر در ىل ل ىن ن دور تىر كىز كز" }).flatMap(([k, v]) => v.split(" ").map(x => [mg(x), k === "ins" ? "ins" : k === "lar2" || k === "cmp" ? "deriv" : k === "lyq2" ? "lyq" : k === "ib2" ? "ib" : k])).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length);
+  const LN = new Set(["pl", "gen", "dat", "acc", "loc", "abl", "poss", "lyq", "ins"]), LB = new Set(["poss", "pl", "dat", "loc", "abl", "acc", "gen", "lyq", "ins"]);
+  let LX = null, LXo = null;
+  // дыбыстас әріптердің алмасу құны: жақын жұп арзан, алыс жұп қымбат
+  const mr = s => { const o = []; for (const c of nz(s)) { const m = c in MG ? MG[c] : c; if (!m || o.length && o[o.length - 1][0] === m) continue; o.push([m, c]); } if (o[0] && o[0][1] === "ج") o[0][0] = "ى"; if (o.length > 2 && o[0][0] === "ا" && /[وى]/.test(o[1][0])) o.shift(); return o.filter((x, i) => !i || !/[اوىه]/.test(x[0]) || x[1] === "ح" || x[1] === "خ"); };
+  const sub1 = (x, y) => x === y ? 0 : ["طت", "قغ", "صس", "ضز", "ظز", "ضظ", "ضذ", "ظذ", "ذز", "اآ", "گك", "جى", "حه"].some(z => z.includes(x) && z.includes(y)) ? .3 : ["سش", "صش", "چش", "چج", "بپ", "حخ", "خه", "غك", "سث"].some(z => z.includes(x) && z.includes(y)) ? 1 : 2.5;
+  const cost = (x, y) => { const p = mr(x), q = mr(y); if (p.length !== q.length) return 2; let c = 0; p.forEach((v, i) => c += sub1(v[1], q[i][1])); return c + Math.abs((nz(x).match(/ع/g) || []).length - (nz(y).match(/ع/g) || []).length); };
+  const subq = (x, y) => { let i = 0; for (const c of y) if (c === x[i]) i++; return i === x.length; };
+  function loose(word) {
+    const X = index(); if (LXo !== X) { LXo = X; LX = new Map(); for (const M of [X.al, X.m]) for (const L of M.values()) for (const e of L) { if (e.o && !OLD || !e.w.ar || /\s/.test(e.w.ar) || /^[-(]/.test(e.w.tr || "") || e.w.s === 1 && PRI !== 1) continue; const f = mg(e.w.ar.replace(/-$/, "")); if (f.length < 2) continue; const k = sk1(f); const o = LX.get(k); o ? o.push([f, e]) : LX.set(k, [[f, e]]); } X.small.forEach((s, k0) => { const f = mg(k0); if (f.length < 3) return; const k = sk1(f), v = [f, { k: "s", w: { ar: s[0], tr: s[1], kz: s[2], ru: s[3], id: null } }], o = LX.get(k); o ? o.push(v) : LX.set(k, [v]); }); }
+    const w0 = nz(word), w = mg(word); if (w.length < 3) return null; let best = null;
+    const x1 = sf => sf.some(x => x[0].length < 2 && !/^[مبن]$/.test(x[0])), cutRaw = (r, n) => { let i = 0, k = 0, pv = ""; for (; i < r.length; i++) { const c = r[i], m = c in MG ? MG[c] : c; if (m && m !== pv) { if (k === n) break; k++; pv = m; } } return i; };
+    const walk = (s, suf, cut) => {
+      const k = sk1(s), C = LX.get(k); if (C && s.length > 1) { const nouny = suf.length && suf.every(x => LN.has(x[1])), verby = suf.length && !nouny; for (const [f, e] of C) { const d = Math.abs(f.length - s.length); if (d > (k.length < 3 ? 1 : 2) || !(f.length > s.length ? subq(s, f) : subq(f, s))) continue; const vb = e.k === "v" || e.vb; if (verby && !vb && !suf.some(x => x[1] === "lyq") || nouny && vb && !suf.some(x => x[1] === "lyq")) continue; if (k.length < 2 && (d || s.length < 2 || suf.length > 1)) continue;
+        if (x1(suf) && k.length < 3) continue; const co = d + cost(e.w.ar.replace(/-$/, ""), w0.slice(0, cutRaw(w0, s.length))) + (/^[اوى]/.test(f) && f[0] !== s[0] ? 2 : 0), lim = k.length < 2 ? 0 : k.length < 3 ? 1.3 : k.length < 4 ? 1.7 : 2.3; if (co > lim) continue;
+        const sc = k.length * 4 - co * 1.6 - suf.length * 1.2 + (e.w.s && e.w.s === PRI ? 1.5 : 0) + (e.k === "n" || e.k === "v" || e.k === "s" ? .5 : 0); if (!best || sc > best.sc) best = { e, suf, sc, at: s.length, d }; } }
+      if (suf.length < 4) for (const [x, kd] of LS) { if (s.length - x.length < 2 || !s.endsWith(x) || x.length < 2 && suf.length > 1) continue; if (suf.length && !LB.has(suf[0][1]) && LN.has(kd)) continue; walk(s.slice(0, -x.length), [[x, kd], ...suf], cut + x.length); }
+    };
+    walk(w, [], 0); if (!best || best.sc < 5) return null; const { e, suf } = best;
+    return { ar: word, stem: e.w.ar, tr: e.w.tr, kk: e.w.kz, ru: e.w.ru, id: null, w: e.w, verb: e.k === "v" || e.vb, suf: suf.filter(x => x[1] !== "deriv" && x[1] !== "ins"), src: "dict", loose: 1 };
+  }
   /* ---------- Орысша септеу (пайдаланушы қосқан сөз үшін) ---------- */
   function ruDecl(w, g, an) {
     const e = w.slice(-1), s = w.slice(0, -1), hush = /[гкхжшчщ]$/, I = b => hush.test(b) ? "и" : "ы"; let a;
@@ -278,5 +304,5 @@ window.Chagatai = (() => {
   }
   const SUFX = [...SUF, ...SUF2].sort((a, b) => b[0].length - a[0].length); const SUFX3 = [...SUF, ...SUF2, ...SUF3].sort((a, b) => b[0].length - a[0].length);
   function setLexicon(d, extra = []) { LEX.nouns = d.nouns.concat(extra.filter(x => !d.nouns.some(n => nz(n.ar) === nz(x.ar) && n.kz === x.kz))); LEX.adjs = d.adjs; LEX.verbs = d.verbs; LEX.pron = d.pron; reindex(); }
-  return { PERS, TENSES, CASES, OWN, conj, decl, kzVerb, kzNoun, form, read, join, norm, nz, hasAr, LESSON, TPL, LEX, sentence, analyse, index, reindex, setOld, setPri, setAlias, makeNoun, ruDecl, ruGender, setLexicon, SUF, back, ruV, ruNP, ruPlace };
+  return { PERS, TENSES, CASES, OWN, conj, decl, kzVerb, kzNoun, form, read, join, norm, nz, hasAr, LESSON, TPL, LEX, sentence, analyse, loose, index, reindex, setOld, setPri, setAlias, makeNoun, ruDecl, ruGender, setLexicon, SUF, back, ruV, ruNP, ruPlace };
 })();

@@ -21,7 +21,7 @@
   const fix = n => { if (n.data.includes(FB)) { const p = n.parentElement; p.dataset.nt = ""; p.lang = "kk"; p.classList.add("kkfb"); note(p); n.data = n.data.split(FB).join(""); return; } if (CY.test(n.data) && !n.parentElement?.closest(SKIP)) n.data = lat(n.data); };
   // Қазақшасы қалған бөлімнің басында бір рет ескертеміз
   function note(el) {
-    const app = document.getElementById("app"); if (!app?.contains(el) || app.querySelector(".kknote") || el.closest("#tip")) return;
+    const app = document.getElementById("app"); if (!app?.contains(el) || app.querySelector(".kknote") || el.closest("#tip,#wcard")) return;
     const at = el.closest(".leaf") || el.closest(".w")?.firstElementChild; if (!at) return;
     const d = document.createElement("p"); d.className = "kknote"; d.textContent = "Bu qismning oʻzbekcha tarjimasi hali toʻliq emas. Tayyor boʻlmagan joylarda qozoqcha tarjimasi koʻrsatildi."; at.before(d);
   }
