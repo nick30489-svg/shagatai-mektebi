@@ -170,3 +170,5 @@ a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bez
 .band.chn,.cover.bk.chn{background:#4a1d22}.band.chn .btn:not(.gold),.bk.chn .rows .btn:not(.gold),.bk.chn .rows button{border-color:#e6bcb6}.book.kh.chn .cov{background:#4a1d22!important}.band+.band.chn,.band.chn+.band{border-top:4px solid var(--gold)}
 /* Кербала қиссасы */
 .band.krb,.cover.bk.krb{background:#12352c}.band.krb .btn:not(.gold),.bk.krb .rows .btn:not(.gold),.bk.krb .rows button{border-color:#a9cdbf}.book.kh.krb .cov{background:#12352c!important}.band+.band.krb,.band.krb+.band{border-top:4px solid var(--gold)}
+@media(max-width:430px){.top .w{gap:5px;padding-inline:12px}.logo b{font-size:14px;max-width:72px}.lang button{padding:4px 5px!important;font-size:15px;min-width:34px}#snd{padding-inline:7px}#menu{padding:4px 7px;font-size:15px}}
+.kknote{margin:0 0 20px;padding:12px 16px;border-left:3px solid var(--gold);background:var(--leaf);max-width:760px;font-size:16px}
