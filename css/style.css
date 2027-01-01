@@ -168,3 +168,5 @@ a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bez
 @media(max-width:480px){.lang button{padding:4px 7px!important}.top .w{gap:7px}.logo{flex:0 1 auto;min-width:0}.logo b{font-size:15px;line-height:1.15;max-width:96px;white-space:normal}}
 /* Чыңғыз пьесасы */
 .band.chn,.cover.bk.chn{background:#4a1d22}.band.chn .btn:not(.gold),.bk.chn .rows .btn:not(.gold),.bk.chn .rows button{border-color:#e6bcb6}.book.kh.chn .cov{background:#4a1d22!important}.band+.band.chn,.band.chn+.band{border-top:4px solid var(--gold)}
+/* Кербала қиссасы */
+.band.krb,.cover.bk.krb{background:#12352c}.band.krb .btn:not(.gold),.bk.krb .rows .btn:not(.gold),.bk.krb .rows button{border-color:#a9cdbf}.book.kh.krb .cov{background:#12352c!important}.band+.band.krb,.band.krb+.band{border-top:4px solid var(--gold)}
