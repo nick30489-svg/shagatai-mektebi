@@ -176,3 +176,7 @@ a.btn,button,.book,.toc a,.strip a,.band img{transition:transform .16s cubic-bez
 h1,h2,h3{overflow-wrap:break-word}@media(max-width:480px){.band h1{overflow-wrap:anywhere}}
 @media(min-width:1241px){.top #nav{gap:0}.top #nav a{font-size:16px;padding-inline:7px}}
 @media(min-width:1241px){html[lang=ru] .top #nav a{font-size:15px;padding-inline:5px;letter-spacing:-.01em}html[lang=ru] .top .w{gap:12px}}
+/* Кодекс Куманикус: латын жазуы */
+.band.ccb,.cover.bk.ccb{background:#4a1f24}.band.ccb .btn:not(.gold),.bk.ccb .rows .btn:not(.gold),.bk.ccb .rows button{border-color:#dcb6ab}.book.kh.ccb .cov{background:#4a1f24!important}.band+.band.ccb,.band.ccb+.band{border-top:4px solid var(--gold)}
+.line[data-lt]{direction:ltr;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(20px,3.4vw,27px);line-height:1.7!important}
+.ar.lt,.cov.lt{font-family:Georgia,"Times New Roman",serif!important;direction:ltr!important}.ar.lt{font-size:20px!important}.cov.lt{font-size:19px!important;line-height:1.35!important;overflow-wrap:anywhere}
