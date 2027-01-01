@@ -198,3 +198,7 @@ html[dir=rtl] .mk0 i{margin:0 0 0 6px}
 .pgx{position:relative;max-width:820px;margin:auto}.sheet.z .pgx{width:1180px;max-width:none}.pgx.rdy img{cursor:pointer}#pgm{position:absolute;pointer-events:none;background:rgba(224,169,58,.28);outline:2px solid var(--red);border-radius:2px}.pgh{margin:8px 0 0}
 #pgt .pl{padding:0 12px;border-inline-end:3px solid transparent}#pgt .pl.hk{border-inline-end-color:var(--ok)}#pgt .line{font-family:var(--nsk);font-size:clamp(21px,3.4vw,27px);line-height:1.75;padding:3px 0}#pgt .line span{color:var(--mute)}
 #wcard{position:fixed;inset-inline:0;bottom:0;z-index:8;background:var(--leaf);border-top:3px solid var(--gold);box-shadow:0 -6px 24px rgba(10,16,50,.25);max-height:46vh;overflow:auto;padding:12px 0 16px}#wcard .wh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:8px}#wcard .wh>.ar{font-size:30px}#wcard .wh button{min-height:44px;padding:4px 12px;font-size:16px}#wcard p{margin:6px 0 0}
+/* Бала зары: жол бет суретінен қиылады, кең экранда екі бөлігі қатар тұрады */
+.band.shb,.cover.bk.shb{background:#1e2c3d}.band.shb .btn:not(.gold),.bk.shb .rows .btn:not(.gold),.bk.shb .rows button{border-color:#aebfd2}.book.kh.shb .cov{background:#1e2c3d!important}.band+.band.shb,.band.shb+.band{border-top:4px solid var(--gold)}
+@media(min-width:861px){.cut.wd{display:flex;direction:rtl;align-items:center}.cut.wd .pt{margin:0;min-width:0}.cut.wd .pt+.pt{margin:0}}
+.cut.wd{padding:8px}.cut.wd img,.cut.wd>i{display:none}.cut.wd .pt{display:block;height:auto}
