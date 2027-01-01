@@ -8,7 +8,7 @@
 <meta name="description" content="Шағатай тілін нөлден үйрену. Чагатайский язык с нуля. Learn Chagatai from zero, in Kazakh, Russian and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Kurale&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
 <header class="top"><div class="w">
@@ -16,7 +16,7 @@
   <button id="menu" aria-expanded="false" aria-controls="nav" data-a="menu" data-t="Мәзір|Меню"></button>
   <nav id="nav"></nav>
   <button id="snd" aria-pressed="true" aria-label="Дыбыс / Звук / Sound" title="Дыбыс / Звук / Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="w1" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a7.800 7.800 0 0 1 0 11"/><path class="w0" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
-  <div class="lang" role="group" aria-label="Тіл / Язык / Language"><button data-a="lang" data-v="kk" lang="kk">Қаз</button><button data-a="lang" data-v="ru" lang="ru">Рус</button><button data-a="lang" data-v="en" lang="en" aria-label="English">Eng</button><button data-a="lang" data-v="uz" lang="uz" aria-label="Oʻzbekcha">Oʻz</button><button data-a="lang" data-v="tr" lang="tr" aria-label="Türkçe">Tür</button></div>
+  <select id="lang" aria-label="Тіл / Язык / Language / اللغة / زبان"><option value="kk" lang="kk">Қазақша</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="uz" lang="uz">Oʻzbekcha</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option><option value="fa" lang="fa">فارسی</option></select>
 </div></header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot"><div class="w">
@@ -24,36 +24,36 @@
   <p><a href="#about" data-t="Дереккөздер мен құқық|Источники и права"></a> <a href="#add" data-t="Мәтін қосу|Добавить текст"></a></p>
 </div></footer>
 <div id="tip" role="status" aria-live="polite"></div>
-<script src="content/lessons.js?v=26"></script>
-<script src="content/lexicon.js?v=26"></script>
-<script src="content/library.js?v=26"></script>
-<script src="content/added.js?v=26"></script>
-<script src="content/bn/babur.js?v=26"></script>
-<script src="content/uh/uhud.js?v=26"></script>
-<script src="content/ed/edige.js?v=26"></script>
-<script src="content/th/khamsa.js?v=26"></script>
-<script src="content/or/ornek.js?v=26"></script>
-<script src="content/tm/timur.js?v=26"></script>
-<script src="content/dl/lugat.js?v=26"></script>
-<script src="content/jt/jami.js?v=26"></script>
-<script src="content/hk/hikmet.js?v=26"></script>
-<script src="content/ib/battuta.js?v=26"></script>
-<script src="content/ab/abai.js?v=26"></script>
-<script src="content/mj/mashhur.js?v=26"></script>
-<script src="content/gp/pikir.js?v=26"></script>
-<script src="content/sh/shariat.js?v=26"></script>
-<script src="content/ht/hattar.js?v=26"></script>
-<script src="content/qb/qazybek.js?v=26"></script>
-<script src="content/cg/chingiz.js?v=26"></script>
-<script src="content/kb/kerbala.js?v=26"></script>
-<script src="content/cc/kodeks.js?v=26"></script>
-<script src="content/emle.js?v=26"></script>
-<script src="content/map.js?v=26"></script>
-<script src="js/map.js?v=26"></script>
-<script src="js/emle.js?v=26"></script>
-<script src="js/hattar.js?v=26"></script>
-<script src="js/engine.js?v=26"></script>
-<script src="js/app.js?v=26"></script>
-<script src="js/fx.js?v=26"></script>
+<script src="content/lessons.js?v=27"></script>
+<script src="content/lexicon.js?v=27"></script>
+<script src="content/library.js?v=27"></script>
+<script src="content/added.js?v=27"></script>
+<script src="content/bn/babur.js?v=27"></script>
+<script src="content/uh/uhud.js?v=27"></script>
+<script src="content/ed/edige.js?v=27"></script>
+<script src="content/th/khamsa.js?v=27"></script>
+<script src="content/or/ornek.js?v=27"></script>
+<script src="content/tm/timur.js?v=27"></script>
+<script src="content/dl/lugat.js?v=27"></script>
+<script src="content/jt/jami.js?v=27"></script>
+<script src="content/hk/hikmet.js?v=27"></script>
+<script src="content/ib/battuta.js?v=27"></script>
+<script src="content/ab/abai.js?v=27"></script>
+<script src="content/mj/mashhur.js?v=27"></script>
+<script src="content/gp/pikir.js?v=27"></script>
+<script src="content/sh/shariat.js?v=27"></script>
+<script src="content/ht/hattar.js?v=27"></script>
+<script src="content/qb/qazybek.js?v=27"></script>
+<script src="content/cg/chingiz.js?v=27"></script>
+<script src="content/kb/kerbala.js?v=27"></script>
+<script src="content/cc/kodeks.js?v=27"></script>
+<script src="content/emle.js?v=27"></script>
+<script src="content/map.js?v=27"></script>
+<script src="js/map.js?v=27"></script>
+<script src="js/emle.js?v=27"></script>
+<script src="js/hattar.js?v=27"></script>
+<script src="js/engine.js?v=27"></script>
+<script src="js/app.js?v=27"></script>
+<script src="js/fx.js?v=27"></script>
 </body>
 </html>
